@@ -6,3 +6,9 @@ def square_test(pt, qt):
     if difference in allowed_vals:
         return True
     return False
+
+def slp_test(l):
+    for i in range(len(l)-1):
+        if not square_test(l[i], l[i+1]):
+            return False
+    return True
