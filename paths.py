@@ -62,6 +62,23 @@ def tlp_test(l):
         if not triangle_test(l[i], l[i+1]):
             return False
     return True
-    
 
-    
+def up_right(l):
+    last_val = l[-1]
+    new_point = (last_val[0]+1, (last_val[1]+1))
+    l.append(new_point)
+
+def up_left(l):
+    last_val = l[-1]
+    new_point = (last_val[0]-1, (last_val[1]+1))
+    l.append(new_point)
+
+def down_right(l):
+    last_val = l[-1]
+    new_point = (last_val[0]+1, (last_val[1]-1))
+    l.append(new_point)
+
+def down_left(l):
+    last_val = l[-1]
+    new_point = (last_val[0]-1, (last_val[1]-1))
+    l.append(new_point)
