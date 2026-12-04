@@ -1,3 +1,5 @@
+# Section 1: Square Grid
+
 def square_test(pt, qt):
     allowed_vals = [(0,1), (1,0), (-1,0), (0,-1)]
     x_diff = qt[0]-pt[0]
@@ -21,6 +23,7 @@ def up(l):
 def down(l):
     last_val = l[-1]
     new_point = (last_val[0], (last_val[1]-1))
+    l.append(new_point)
 
 def right(l):
     last_val = l[-1]
@@ -29,5 +32,30 @@ def right(l):
 
 def left(l):
     last_val = l[-1]
-    new_point = (last_val[0]-1, (last_val[1]+1))
+    new_point = (last_val[0]-1, (last_val[1]))
     l.append(new_point)
+
+
+# Section 2: Triangular Grid
+
+# Integer Verifier: Checks input belongs to Z.
+def valid_input(pt):
+    return isinstance(pt[0], int) and isinstance(pt[1], int)
+    
+
+
+def triangle_test(pt, qt):
+    allowed_vals_triangle = [(2,0), (-2,0), (1,1), (-1,1), (1,-1), (-1,-1)]
+    if not (valid_input(pt) and valid_input(qt)):
+        return False
+    d1 = pt[0]-pt[1]
+    d2 = qt[0]-qt[1]
+    if d1 % 2 != 0 or d2 % 2 != 0:
+        return False
+    x_diff = qt[0]-pt[0]
+    y_diff = qt[1]-pt[1]
+    difference = (x_diff, y_diff)
+    return difference in allowed_vals_triangle
+    
+
+    
