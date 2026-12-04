@@ -56,6 +56,12 @@ def triangle_test(pt, qt):
     y_diff = qt[1]-pt[1]
     difference = (x_diff, y_diff)
     return difference in allowed_vals_triangle
+
+def tlp_test(l):
+    for i in range(len(l)-1):
+        if not triangle_test(l[i], l[i+1]):
+            return False
+    return True
     
 
     
