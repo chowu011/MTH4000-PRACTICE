@@ -1,3 +1,5 @@
+import math
+
 # Section 1: Square Grid
 
 def square_test(pt, qt):
@@ -82,3 +84,10 @@ def down_left(l):
     last_val = l[-1]
     new_point = (last_val[0]-1, (last_val[1]-1))
     l.append(new_point)
+
+def coordinate_scaler(l):
+    new_l = []
+    for pt in l:
+        new_c = (pt[0], pt[1] * math.sqrt(3))
+        new_l.append(new_c)
+    return new_l
