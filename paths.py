@@ -111,3 +111,9 @@ def hexagon_test(pt, qt):
         return difference in allowed_A
     else:
         return difference in allowed_B
+
+def hlp_test(l):
+    for i in range(len(l)-1):
+        if not hexagon_test(l[i], l[i+1]):
+            return False
+    return True
