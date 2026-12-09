@@ -117,3 +117,27 @@ def hlp_test(l):
         if not hexagon_test(l[i], l[i+1]):
             return False
     return True
+
+# Section 4: String Encodings
+
+def string_encoder(l):
+    directions = {
+
+        (2,0): "r",
+        (-2,0): "l",
+        (1,1): "ur",
+        (-1,1): "ul",
+        (1,-1): "dr",
+        (-1,-1): "dl"
+    }
+    string_path = []
+    for i in range(len(l)-1):
+        x_diff = l[i+1][0]-l[i][0]
+        y_diff = l[i+1][1]-l[i][1]
+        difference = (x_diff, y_diff)
+        label = directions[difference]
+        string_path.append(label)
+
+    final = " ".join(string_path)
+
+    return final
