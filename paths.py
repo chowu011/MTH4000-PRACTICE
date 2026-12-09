@@ -141,3 +141,26 @@ def string_encoder(l):
     final = " ".join(string_path)
 
     return final
+
+# Section 4:  decoder
+
+def string_decoder(s, *, origin=(0,0)):
+    reverse_directions = {
+        "r": (2,0),
+        "l": (-2,0),
+        "ur": (1,1),
+        "ul": (-1,1),
+        "dr": (1,-1),
+        "dl": (-1,-1)
+    }
+    labels = s.split()
+    path = [origin]
+    for label in labels:
+        displacement = reverse_directions[label]
+        current_p = path[-1]
+        new_x = current_p[0] + displacement[0]          
+        new_y = current_p[1] + displacement[1]
+        new_p = (new_x, new_y)
+        path.append(new_p)
+
+    return path
