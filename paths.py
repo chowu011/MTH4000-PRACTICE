@@ -122,7 +122,6 @@ def hlp_test(l):
 
 def string_encoder(l):
     directions = {
-
         (2,0): "r",
         (-2,0): "l",
         (1,1): "ur",
