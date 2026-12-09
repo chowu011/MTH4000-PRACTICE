@@ -163,3 +163,9 @@ def string_decoder(s, *, origin=(0,0)):
         path.append(new_p)
 
     return path
+
+# Section 5: Self Avoiding Walks
+
+def saw_test(l):
+    nums = set(l)
+    return (len(l) == len(nums))
