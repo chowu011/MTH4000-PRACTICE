@@ -91,3 +91,23 @@ def coordinate_scaler(l):
         new_c = (pt[0], pt[1] * math.sqrt(3))
         new_l.append(new_c)
     return new_l
+
+# Section 3 - Hexagonal Lattice Paths
+
+def hexagon_test(pt, qt):
+    allowed_r = [2,4]
+    allowed_A = ((2,0), (-1,1), (-1,-1))
+    allowed_B = ((-2,0), (1,1), (1,-1))
+    if not (valid_input(pt) and valid_input(qt)):
+        return False
+    r1 = (pt[0]-3*pt[1]) % 6
+    r2 = (qt[0]-3*qt[1]) % 6
+    if r1 not in allowed_r or r2 not in allowed_r:
+        return False
+    x_diff = (qt[0]-pt[0])
+    y_diff = (qt[1]-pt[1])
+    difference = (x_diff, y_diff)
+    if r1 == 2:
+        return difference in allowed_A
+    else:
+        return difference in allowed_B
