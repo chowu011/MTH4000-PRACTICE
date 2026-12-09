@@ -169,3 +169,16 @@ def string_decoder(s, *, origin=(0,0)):
 def saw_test(l):
     nums = set(l)
     return (len(l) == len(nums))
+
+
+def saw_sum(l, m):
+    if not (saw_test(l) and saw_test(m)): 
+        return False
+    if not l or not m:
+        return False
+    if l[-1] != m[0]: # what if either argument is an empty list? 
+        return False
+    combined_p = l + m[1:] 
+    if not saw_test(combined_p):
+        return False
+    return combined_p
